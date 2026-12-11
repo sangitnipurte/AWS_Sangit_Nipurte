@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Deployment Project</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 60px 15px;
+        }
+        .container {
+            background: white;
+            padding: 35px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #0002;
+        }
+        button {
+            background: #ff9900;
+            border: none;
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+        #result {
+            margin-top: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AWS Deployment Project</h1>
+        <h3>Flask Backend + Express Frontend</h3>
+        <p>Student: Sangit Nipurte</p>
+        <button onclick="checkBackend()">Check Backend</button>
+        <div id="result">Click the button to test backend.</div>
+    </div>
+
+    <script>
+        async function checkBackend() {
+            const result = document.getElementById("result");
+            result.textContent = "Checking backend...";
+
+            try {
+                const response = await fetch("/api");
+                const data = await response.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                result.textContent = "Backend connection failed.";
+            }
+        }
+    </script>
+</body>
+</html>
